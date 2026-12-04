@@ -300,7 +300,6 @@ const RAW_QUERY = /[?&]raw(?:&|$)/
  *
  * @param {VBlocksEnvironment} environment
  * @param {VBlocksProps} props
- * @returns {WebpackConfiguration}
  *
  * @example
  * // webpack.config.js, in the app folder
@@ -359,7 +358,7 @@ const getWebpackConfig = (
     dotenv: `${entryDir}/.env`,
   }
 
-  return {
+  return /** @satisfies {WebpackConfiguration} */ ({
     // The global CSS comes first, so component styles load after it and win
     // ties
     entry: [
@@ -420,7 +419,8 @@ const getWebpackConfig = (
             swcLoader,
             {
               loader: require.resolve("@mdx-js/loader"),
-              options: {
+              // Typed as the loader's own, so an app can add a plugin
+              options: /** @type {import("@mdx-js/loader").Options} */ ({
                 // remark-gfm adds tables, strikethrough, task lists, autolinks
                 // and footnotes to the CommonMark that MDX reads
                 remarkPlugins: [remarkGfm],
@@ -435,7 +435,7 @@ const getWebpackConfig = (
                     },
                   ],
                 ],
-              },
+              }),
             },
           ],
         },
@@ -651,7 +651,7 @@ const getWebpackConfig = (
       maxAssetSize: 500 * 1000,
       maxEntrypointSize: 500 * 1000,
     },
-  }
+  })
 }
 
 export { getWebpackConfig as default, getWebpackConfig }

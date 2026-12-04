@@ -3,6 +3,6 @@
   "files": [],
   "references": [
     { "path": "./.tsconfig/code.json" },
-    { "path": "./.tsconfig/client-types.json" }
+    { "path": "./.tsconfig/config.json" }
   ]
 }

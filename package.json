@@ -37,6 +37,7 @@
     "bin",
     "defaults",
     "docs",
+    "dist",
     "template",
     "types"
   ],
@@ -45,8 +46,14 @@
     "./client": {
       "types": "./types/client.d.ts"
     },
-    "./postcss": "./defaults/postcss.config.js",
-    "./webpack": "./defaults/webpack.config.js",
+    "./postcss": {
+      "types": "./dist/defaults/postcss.config.d.ts",
+      "default": "./defaults/postcss.config.js"
+    },
+    "./webpack": {
+      "types": "./dist/defaults/webpack.config.d.ts",
+      "default": "./defaults/webpack.config.js"
+    },
     "./package.json": "./package.json"
   },
   "bin": {
@@ -56,11 +63,15 @@
     "----UTIL": "",
     "prepare": "git config --local core.hooksPath .githook",
     "format": "eslint --fix .",
+    "clean": "rm -rf dist/* node_modules/.tmp/tsconfig.code.tsbuildinfo",
+    "----BUILD": "",
+    "prebuild": "npm run clean",
+    "build": "tsc --emitDeclarationOnly --project ./.tsconfig/code.json",
     "----CODE-QA": "",
     "lint": "eslint .",
     "typecheck:code": "tsc --noEmit --project ./.tsconfig/code.json",
-    "typecheck:client-types": "tsc --noEmit --project ./.tsconfig/client-types.json",
-    "typecheck": "npm run typecheck:code && npm run typecheck:client-types",
+    "typecheck:config": "tsc --noEmit --project ./.tsconfig/config.json",
+    "typecheck": "npm run typecheck:code && npm run typecheck:config",
     "integration-test:templates": "test/verify-templates/test",
     "integration-test:mdx-code-meta": "test/mdx-code-meta/test",
     "integration-test": "npm run integration-test:templates && npm run integration-test:mdx-code-meta"
