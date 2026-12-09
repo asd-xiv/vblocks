@@ -57,67 +57,28 @@ together -->
 
 ## Index
 
-<!-- sh41: scripts/get-skill-index-lines --write, in the write-sh41-skill skill,
-recomputes the lines and the counts after each edit of the docs -->
+If you are unsure about a topic, read the docs below that cover it, instead of
+answering on a guess.
 
 Paths are relative to the package root: the VBlocks repo, or
 `node_modules/@asd14/vblocks/` in the project folder.
 
-**`README.md`**, 638 lines:
-
-- "## Quick Start" L:72-120
-- "### Keep several apps in one project" L:124-167
-- "### Use `.env` variables" L:169-193
-- "### Import from `src/` with `@self`" L:195-216
-- "### Use CSS Modules" L:218-243
-- "### Import a file as text" L:245-256
-- "### Write a page in Markdown or MDX" L:258-324
-  - "#### `code` meta as props" L:278-324
-- "### Pick the browsers" L:326-343
-- "### Replace a config" L:345-399
-- "### Extend a config" L:401-464
-  - "#### PostCSS" L:408-444
-  - "#### Webpack" L:446-464
-- "### Style with Tailwind" L:466-521
-- "### Send UI annotations to an AI agent" L:523-541
-- "### Open the page from another device" L:543-550
-- "### Build a single HTML file" L:552-563
-- "### Add VBlocks to an existing project" L:565-602
-- "## More docs" L:604-613
-- "## Develop" L:615-634
-
-**`docs/REFERENCE.md`**, 631 lines:
-
-- "## Domain Vocabulary" L:27-35
-- "### `vblocks`" L:39-75
-- "### `vblocks init`" L:77-129
-- "### `vblocks serve`" L:131-189
-- "### `vblocks build`" L:191-264
-- "### `vblocks eject`" L:266-304
-- "### `webpack.config.js`" L:314-354
-- "### `postcss.config.js`" L:356-422
-- "### `.swcrc`" L:424-474
-- "### `.browserslistrc`" L:476-496
-- "### `@asd14/vblocks/postcss`" L:502-552
-- "### `@asd14/vblocks/webpack`" L:554-606
-- "## Templates" L:608-623
-- "## Environment variables" L:625-631
+- `README.md`
+- `docs/REFERENCE.md`
 
 **`template/`**:
 
-- **`_common/README.md`**, 49 lines:
-  - "## Plumbing" L:9-25
-  - "## App" L:27-49
-- **`plain/README.md`**, 19 lines
-- **`xyflow/README.md`**, 27 lines
-- **`xyflow-tabs/README.md`**, 32 lines
+- `_common/README.md`
+- `plain/README.md`
+- `xyflow/README.md`
+- `xyflow-tabs/README.md`
 
 **`docs/decisions/`**:
 
-- `01.resolve-dependency-vblocks-folder.md`, 43 lines
-- `02.read-browserslist-config.md`, 36 lines
-- `03.pass-code-meta-as-props.md`, 44 lines
+- `01.resolve-dependency-vblocks-folder.md`
+- `02.read-browserslist-config.md`
+- `03.pass-code-meta-as-props.md`
 
 **`types/`**:
 
-- `client.d.ts`, 145 lines
+- `client.d.ts`
