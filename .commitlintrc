@@ -1,5 +1,5 @@
 {
-  "extends": ["@commitlint/config-conventional"],
+  "extends": ["@asd14/release-config/commitlint"],
   "rules": {
     "scope-enum": [
       2,
